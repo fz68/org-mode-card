@@ -1,0 +1,703 @@
+% Reference Card for Org Mode (Chinese Translation)
+\input org-version.tex
+
+%**start of header
+\newcount\columnsperpage
+\newcount\letterpaper
+
+% This file can be printed with 1, 2, or 3 columns per page (see below).
+% Specify how many you want here.
+\columnsperpage=2
+
+% Set letterpaper to 0 for A4 paper, 1 for letter (US) paper.  Useful
+% only when columnsperpage is 2 or 3.
+\letterpaper=0
+
+% PDF output layout.  0 for A4, 1 for letter (US), a `l' is added for
+% a landscape layout.
+\input pdflayout.sty
+\pdflayout=(1l)
+
+% For Chinese support with XeTeX - fonts will be set below
+
+% Nothing else needs to be changed below this line.
+% Copyright (C) 1987, 1993, 1996--1997, 2001--2025 Free Software
+% Foundation, Inc.
+
+% This document is free software: you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation, either version 3 of the License, or
+% (at your option) any later version.
+
+% As a special additional permission, you may distribute reference cards
+% printed, or formatted for printing, with the notice "Released under
+% the terms of the GNU General Public License version 3 or later"
+% instead of the usual distributed-under-the-GNU-GPL notice, and without
+% a copy of the GPL itself.
+
+% This document is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% GNU General Public License for more details.
+
+% You should have received a copy of the GNU General Public License
+% along with GNU Emacs.  If not, see <https://www.gnu.org/licenses/>.
+
+% This file is intended to be processed by plain TeX (TeX82) or XeTeX.
+%
+% The final reference card has six columns, three on each side.
+% This file can be used to produce it in any of three ways:
+% 1 column per page
+%    produces six separate pages, each of which needs to be reduced to 80%.
+%    This gives the best resolution.
+% 2 columns per page
+%    produces three already-reduced pages.
+%    You will still need to cut and paste.
+% 3 columns per page
+%    produces two pages which must be printed sideways to make a
+%    ready-to-use 8.5 x 11 inch reference card.
+%    For this you need a dvi device driver that can print sideways.
+% Which mode to use is controlled by setting \columnsperpage above.
+%
+% To compile and print this document (with XeTeX for Chinese):
+% xetex orgcard-cn.tex
+% xdvi -paper landscape orgcard-cn.dvi
+% dvipdfmx orgcard-cn.dvi
+%
+% Or directly to PDF:
+% xetex -output-format=pdf orgcard-cn.tex
+
+\def\shortcopyrightnotice{\vskip 1ex plus 2 fill
+  \centerline{\small \copyright\ \year\ Free Software Foundation, Inc.
+  Permissions on back.  v\orgversionnumber}}
+
+\def\copyrightnotice{
+\vskip 1ex plus 100 fill\begingroup\small
+\centerline{Copyright \copyright\ \year\ Free Software Foundation, Inc.}
+\centerline{v\orgversionnumber{} for Org-Mode \orgversionnumber{}, \versionyear}
+\centerline{Author: Philip Rooke}
+\centerline{Chinese Translation}
+\centerline{based on refcard design and format by Stephen Gildea}
+
+\centerline{Released under the terms of the GNU General Public License}
+\centerline{version 3 or later.}
+
+\endgroup}
+
+% make \bye not \outer so that the \def\bye in the \else clause below
+% can be scanned without complaint.
+\def\bye{\par\vfill\supereject\end}
+
+\newdimen\intercolumnskip	%horizontal space between columns
+\newbox\columna			%boxes to hold columns already built
+\newbox\columnb
+
+\def\ncolumns{\the\columnsperpage}
+
+\message{[\ncolumns\space
+  column\if 1\ncolumns\else s\fi\space per page]}
+
+\def\scaledmag#1{ scaled \magstep #1}
+
+% For Chinese support with XeTeX
+\ifx\XeTeXrevision\undefined\else
+  \font\chinesefont="YaHei Consolas Hybrid" at 8pt
+  \font\chinesebf="YaHei Consolas Hybrid" at 8pt
+  \font\chineseit="YaHei Consolas Hybrid" at 8pt
+  \font\chinesett="YaHei Consolas Hybrid" at 8pt
+  \def\rm{\chinesefont}
+  \def\bf{\chinesebf}
+  \def\it{\chineseit}
+  \def\tt{\chinesett}
+\fi
+
+% This multi-way format was designed by Stephen Gildea October 1986.
+% Note that the 1-column format is fontfamily-independent.
+\if 1\ncolumns			%one-column format uses normal size
+  \hsize 4in
+  \vsize 10in
+  \voffset -.7in
+  \font\titlefont=\fontname\tenbf \scaledmag3
+  \font\headingfont=\fontname\tenbf \scaledmag2
+  \font\smallfont=\fontname\sevenrm
+  \font\smallsy=\fontname\sevensy
+
+  \footline{\hss\folio}
+  \def\makefootline{\baselineskip10pt\hsize6.5in\line{\the\footline}}
+\else				%2 or 3 columns uses prereduced size
+  \hsize 3.6in
+  \if 1\the\letterpaper
+     \vsize 9in
+  \else
+     \vsize 10in
+  \fi
+  \hoffset -.85in
+  \voffset -0.5in
+  \ifx\XeTeXrevision\undefined
+    \font\titlefont=cmbx10 \scaledmag2
+    \font\headingfont=cmbx10 \scaledmag1
+    \font\smallfont=cmr6
+    \font\smallsy=cmsy6
+    \font\eightrm=cmr8
+    \font\eightbf=cmbx8
+    \font\eightit=cmti8
+    \font\eighttt=cmtt8
+    \font\eightmi=cmmi8
+    \font\eightsy=cmsy8
+  \else
+    \font\titlefont="YaHei Consolas Hybrid/B" at 11pt
+    \font\headingfont="YaHei Consolas Hybrid/B" at 9pt
+    \font\smallfont="YaHei Consolas Hybrid/B" at 7.5pt
+    \font\smallsy=cmsy6
+    \font\eightrm="YaHei Consolas Hybrid/B" at 7.5pt
+    \font\eightbf="YaHei Consolas Hybrid/B" at 7.5pt
+    \font\eightit="YaHei Consolas Hybrid/B" at 7.5pt
+    \font\eighttt="YaHei Consolas Hybrid/B" at 7.5pt
+    \font\eightmi=cmmi8
+    \font\eightsy=cmsy8
+  \fi
+  \textfont0=\eightrm
+  \textfont1=\eightmi
+  \textfont2=\eightsy
+  \def\rm{\eightrm}
+  \def\bf{\eightbf}
+  \def\it{\eightit}
+  \def\tt{\eighttt}
+  \if 1\the\letterpaper
+     \normalbaselineskip=.44\normalbaselineskip
+  \else
+     \normalbaselineskip=.38\normalbaselineskip
+  \fi
+  \normallineskip=.44\normallineskip
+  \normallineskiplimit=.44\normallineskiplimit
+  \normalbaselines\rm		%make definitions take effect
+
+  \if 2\ncolumns
+    \let\maxcolumn=b
+    \nopagenumbers
+  \else \if 3\ncolumns
+    \let\maxcolumn=c
+    \nopagenumbers
+  \else
+    \errhelp{You must set \columnsperpage equal to 1, 2, or 3.}
+    \errmessage{Illegal number of columns per page}
+  \fi\fi
+
+  \intercolumnskip=.25in
+  \def\abc{a}
+  \output={%			%see The TeXbook page 257
+      % This next line is useful when designing the layout.
+      %\immediate\write16{Column \folio\abc\space starts with \firstmark}
+      \if \maxcolumn\abc \multicolumnformat \global\def\abc{a}
+      \else\if a\abc
+	\global\setbox\columna\columnbox \global\def\abc{b}
+        %% in case we never use \columnb (two-column mode)
+        \global\setbox\columnb\hbox to -\intercolumnskip{}
+      \else
+	\global\setbox\columnb\columnbox \global\def\abc{c}\fi\fi}
+  \def\multicolumnformat{\shipout\vbox{\makeheadline
+      \hbox{\box\columna\hskip\intercolumnskip
+        \box\columnb\hskip\intercolumnskip\columnbox}
+      \makefootline}\advancepageno}
+  \def\columnbox{\leftline{\pagebody}}
+
+  \def\bye{\par\vfill\supereject
+    \if a\abc \else\null\vfill\eject\fi
+    \if a\abc \else\null\vfill\eject\fi
+    \end}
+\fi
+
+% we won't be using math mode much, so redefine some of the characters
+% we might want to talk about
+%\catcode`\^=12
+\catcode`\_=12
+
+% we also need the tilde, for file names.
+\catcode`\~=12
+
+\chardef\\=`\\
+\chardef\{=`\{
+\chardef\}=`\}
+
+\hyphenation{mini-buf-fer}
+
+\parindent 0pt
+\parskip 0.3ex plus .08ex minus .08ex
+
+\def\small{\smallfont\textfont2=\smallsy\baselineskip=.8\baselineskip}
+
+% newcolumn - force a new column.  Use sparingly, probably only for
+% the first column of a page, which should have a title anyway.
+\outer\def\newcolumn{\vfill\eject}
+
+% title - page title.  Argument is title text.
+\outer\def\title#1{{\titlefont\centerline{#1}}\vskip 1ex plus .5ex}
+
+% section - new major section.  Argument is section name.
+\outer\def\section#1{\par\filbreak
+  \vskip 1.2ex plus 0.6ex minus 0.6ex {\headingfont #1}\mark{#1}%
+  \vskip 1ex plus 0.5ex minus 0.6ex}
+
+\newdimen\keyindent
+
+% beginindentedkeys...endindentedkeys - key definitions will be
+% indented, but running text, typically used as headings to group
+% definitions, will not.
+\def\beginindentedkeys{\keyindent=1em}
+\def\endindentedkeys{\keyindent=0em}
+\endindentedkeys
+
+% paralign - begin paragraph containing an alignment.
+% If an \halign is entered while in vertical mode, a parskip is never
+% inserted.  Using \paralign instead of \halign solves this problem.
+\def\paralign{\vskip\parskip\halign}
+
+% \<...> - surrounds a variable name in a code example
+\def\<#1>{{\it #1\/}}
+
+% kbd - argument is characters typed literally.  Like the Texinfo command.
+\def\kbd#1{{\tt#1}\null}	%\null so not an abbrev even if period follows
+
+% beginexample...endexample - surrounds literal text, such a code example.
+% typeset in a typewriter font with line breaks preserved
+\def\beginexample{\par\leavevmode\begingroup
+  \obeylines\obeyspaces\parskip0pt\tt}
+{\obeyspaces\global\let =\ }
+\def\endexample{\endgroup}
+
+% key - definition of a key.
+% \key{description of key}{key-name}
+% prints the description left-justified, and the key-name in a \kbd
+% form near the right margin.
+\def\key#1#2{\leavevmode\hbox to \hsize{\vtop
+  {\hsize=.48\hsize
+  \hskip\keyindent\relax#1}\hskip 5em\kbd{#2}\hfil}}
+
+
+% keydefinition with tighter spacing
+\def\keytight#1#2{\leavevmode\hbox to \hsize{\vtop
+  {\hsize=.70\hsize
+  \hskip\keyindent\relax#1}\hskip 0.2em plus 0.1em\kbd{#2}\hfil}}
+
+\newbox\metaxbox
+\setbox\metaxbox\hbox{\kbd{M-x }}
+\newdimen\metaxwidth
+\metaxwidth=\wd\metaxbox
+
+% metax - definition of a M-x command.
+% \metax{description of command}{M-x command-name}
+% Tries to justify the beginning of the command name at the same place
+% as \key starts the key name.  (The "M-x " sticks out to the left.)
+\def\metax#1#2{\leavevmode\hbox to \hsize{\hbox to .48\hsize
+  {\hskip\keyindent\relax#1\hfil}%
+  \hskip -\metaxwidth minus 1fil
+  \hskip 5em\kbd{#2}\hfil}}
+
+% threecol - like "key" but with two key names.
+% for example, one for doing the action backward, and one for forward.
+\def\threecol#1#2#3{\hskip\keyindent\relax#1\hfil&\kbd{#2}\hfil\quad
+  &\kbd{#3}\hfil\quad\cr}
+
+%\def\noteone{{\small \hfill [1]}}
+%\def\notetwo{{\small \hfill [2]}}
+\def\noteone{{\small [1]}}
+\def\notetwo{{\small [2]}}
+
+
+%**end of header
+
+
+\title{Org-Mode 参考卡片}
+
+\centerline{(版本 \orgversionnumber)}
+
+\section{开始使用}
+\metax{阅读在线文档}{M-x org-info}
+
+\section{可见性循环}
+
+\key{在当前子树状态间循环}{TAB}
+\key{在整个缓冲区状态间循环}{S-TAB}
+\key{恢复属性相关的启动可见性}{C-u C-u TAB}
+\metax{显示整个文件，包括抽屉}{C-u C-u C-u TAB}
+\key{揭示光标周围上下文}{C-c C-r}
+\metax{切换缩进视图}{M-x org-indent-mode}
+
+\section{移动}
+
+\key{下一个/上一个标题}{C-c C-n/p}
+\key{同一级别的下一个/上一个标题}{C-c C-f/b}
+\key{返回更高级别标题}{C-c C-u}
+\key{跳转到文档另一位置}{C-c C-j}
+\key{上一个/下一个普通列表项}{S-UP/DOWN\notetwo}
+
+\section{结构编辑}
+
+\key{在当前级别插入新标题/项}{M-RET}
+\key{在子树后插入新标题}{C-RET}
+\key{插入新 TODO 项/复选框项}{M-S-RET}
+\key{在子树后插入 TODO 项/复选框}{C-S-RET}
+\key{将行转为列表项，循环类型}{C-c -}
+\key{将项/行转为标题}{C-c *}
+\key{提升/降级标题}{M-LEFT/RIGHT}
+\metax{提升/降级当前子树}{M-S-LEFT/RIGHT}
+\metax{移动子树/列表项上/下}{M-UP/DOWN}
+\metax{移动光标所在行上/下}{M-S-UP/DOWN}
+\metax{对子树/区域/普通列表排序}{C-c \^{}}
+\metax{克隆子树}{C-c C-x c}
+\metax{复制区域的可见部分}{C-c C-x v}
+\metax{剪切/复制子树}{C-c C-x C-w/M-w}
+\metax{粘贴子树}{C-c C-x C-y 或 C-y}
+\metax{缩小到子树/扩大}{C-x n s/w}
+
+\section{捕获 - 整理 - 归档}
+\key{捕获新项}{C-c c \noteone}
+\key{整理子树}{C-c C-w}
+\key{使用默认命令归档子树}{C-c C-x C-a}
+\key{移动子树到归档文件}{C-c C-x C-s}
+\key{切换 ARCHIVE 标签}{C-c C-x a/A}
+\key{强制循环归档树}{C-c C-TAB}
+
+\section{过滤和稀疏树}
+
+\key{按各种条件构建稀疏树}{C-c /}
+\key{在稀疏树中查看 TODO}{C-c / t/T}
+\key{在议程模式下的全局 TODO 列表}{C-c a t \noteone}
+
+\section{链接}
+
+\key{全局存储到当前位置的链接}{C-c l \noteone}
+\key{插入链接 (TAB 补全)}{C-c C-l}
+\key{插入带文件名补全的文件链接}{C-u C-c C-l}
+\key{编辑光标处的链接}{C-c C-l}
+
+\key{在 Emacs 中打开文件链接}{C-c C-o}
+\key{...强制在其他窗口中打开}{C-u C-c C-o}
+\key{打开光标处的链接}{mouse-1/2}
+\key{...强制在其他窗口中打开}{mouse-3}
+\key{记录位置到标记环}{C-c \%}
+\key{跳回最后跟随的链接}{C-c \&}
+\key{查找下一个链接}{C-c C-x C-n}
+\key{查找上一个链接}{C-c C-x C-p}
+\key{编辑光标处文件的代码片段}{C-c '}
+\key{切换链接图像的内联显示}{C-c C-x C-v}
+
+\section{TODO 项和复选框}
+
+\key{循环当前项状态}{C-c C-t}
+\metax{选择上一个/下一个状态}{\quad\quad S-LEFT/RIGHT}
+\metax{选择上一个/下一个集合}{\quad\quad\quad C-S-LEFT/RIGHT}
+\key{切换 ORDERED 属性}{C-c C-x o}
+
+\key{在稀疏树中查看 TODO 项}{C-c / t}
+\key{查看第3个 TODO 关键字}{C-3 C-c / t}
+\key{设置当前项优先级}{C-c , [ABC]}
+\key{移除当前项的优先级标记}{C-c , SPC}
+\key{升高/降低当前项优先级}{S-UP/DOWN\notetwo}
+
+\key{在普通列表中插入新复选框项}{M-S-RET}
+\key{切换区域/条目/光标处复选框}{C-c C-x C-b}
+\key{切换光标处复选框}{C-c C-c}
+\key{更新复选框统计 (C-u：整个)}{C-c \#}
+
+\section{标签}
+
+\key{为当前标题设置标签}{C-c C-q}
+\key{重新对齐所有标题的标签}{C-u C-c C-q}
+\key{创建匹配标签的稀疏树}{C-c \char`\\}
+\key{全局 (议程) 匹配光标处标签}{C-c C-o}
+
+\section{属性和列视图}
+
+\key{设置属性/精力}{C-c C-x p/e}
+\key{属性行的特殊命令}{C-c C-c}
+\key{下一个/上一个允许值}{S-LEFT/RIGHT}
+\key{开启列视图}{C-c C-x C-c}
+\key{在动态块中捕获列视图}{C-c C-x x}
+
+\key{退出列视图}{q}
+\key{显示完整值}{v}
+\key{编辑值}{e}
+\metax{上一个/下一个允许值}{n/p 或 S-LEFT/RIGHT}
+\key{编辑允许值列表}{a}
+\key{加宽/缩窄列}{> / <}
+\key{左/右移动列}{M-LEFT/RIGHT}
+\key{添加新列}{M-S-RIGHT}
+\key{删除当前列}{M-S-LEFT}
+
+\section{表格}
+
+{\bf 创建表格}
+
+\metax{直接输入，例如}{|姓名|电话|年龄 RET |- TAB}
+\key{将区域转换为表格}{C-c |}
+\key{...分隔符至少3个空格}{C-3 C-c |}
+
+{\bf 表格内可用命令}
+
+以下命令在表格内时可用。表格外可能有其他功能。
+
+{\bf 重新对齐和字段移动}
+
+\key{重新对齐表格，不移动光标}{C-c C-c}
+\key{重新对齐表格，移到下一字段}{TAB}
+\key{移动到上一字段}{S-TAB}
+\key{重新对齐表格，移动到下一行}{RET}
+\key{移动到字段开头/结尾}{M-a/e}
+
+{\bf 行和列编辑}
+
+\key{左/右移动当前列}{M-LEFT/RIGHT}
+\key{删除当前列}{M-S-LEFT}
+\key{在光标位置左侧插入新列}{M-S-RIGHT}
+
+\key{上/下移动当前行}{M-UP/DOWN}
+\key{删除当前行或水平线}{M-S-UP}
+\key{在当前行上方插入新行}{M-S-DOWN}
+\key{在下方插入水平线 (C-u：上)}{C-c -}
+\key{插入水平线并移到下方}{C-c RET}
+\key{对区域内行排序}{C-c \^{}}
+
+{\bf 区域}
+
+\metax{剪切/复制/粘贴矩形区域}{C-c C-x C-w/M-w/C-y}
+
+{\bf 其他}
+
+\key{限制列宽为 N 个字符，使用}{...| <N> |...}
+\key{在独立窗口编辑当前字段}{C-c `}
+\key{使当前字段完全可见}{C-u TAB}
+\metax{导出为制表符分隔文件}{M-x org-table-export}
+\metax{导入制表符分隔文件}{M-x org-table-import}
+\key{求当前列/矩形区域的数字和}{C-c +}
+
+{\bf table.el 包创建的表格}
+
+\key{插入新的 table.el 表格}{C-c ~}
+\key{识别现有 table.el 表格}{C-c C-c}
+\key{转换表格 (Org↔table.el)}{C-c ~}
+
+{\bf 电子表格}
+
+输入公式后执行。
+= 引入列公式，:= 引入字段公式。
+
+\key{示例：加法}{|=\$1+\$2      |}
+\key{... printf 格式}{|=\$1+\$2;\%.2f|}
+\key{... 使用 constants.el 常量}{|=\$1/\$c/\$cm |}
+\metax{从第2到第3水平线求和}{|:=vsum(@II..@III)|}
+\key{应用当前列公式}{| = |}
+
+\key{设置并求值列公式}{C-c =}
+\key{设置并求值字段公式}{C-u C-c =}
+\key{重新应用所有公式到当前行}{C-c *}
+\key{重新应用所有公式到整个表格}{C-u C-c *}
+\key{迭代表格至稳定}{C-u C-u C-c *}
+\key{循环计算标记 \# * ! \^ \_ \$}{C-\#}
+\key{显示行、列、公式引用}{C-c ?}
+\key{切换网格/调试器}{C-c \}/\{}
+
+%\newcolumn
+{\bf 公式编辑器}
+
+\key{在独立缓冲区编辑公式}{C-c '}
+\key{退出并安装新公式}{C-c C-c}
+\key{退出、安装并应用新公式}{C-u C-c C-c}
+\key{中止}{C-c C-q}
+\key{切换引用样式}{C-c C-r}
+\key{格式化 Lisp 公式}{TAB}
+\key{补全 Lisp 符号}{M-TAB}
+\key{移动引用点}{S-cursor}
+\key{移动测试行的列引用}{M-up/down}
+\key{滚动显示表格的窗口}{M-S-up/down}
+\key{切换表格坐标网格}{C-c \}}
+
+\section{代码 (Babel)}
+
+\key{执行光标处的代码块}{C-c C-c}
+\key{打开光标处代码块的结果}{C-c C-o}
+\key{检查代码块错误}{C-c C-v c}
+\key{用补全插入头参数}{C-c C-v j}
+\key{查看代码块的展开体}{C-c C-v v}
+\key{查看代码块信息}{C-c C-v I}
+\key{转到命名代码块}{C-c C-v g}
+\key{转到命名结果}{C-c C-v r}
+\key{转到当前代码块的头部}{C-c C-v u}
+\key{转到下一个代码块}{C-c C-v n}
+\key{转向上一个代码块}{C-c C-v p}
+\key{标记代码块}{C-c C-v d}
+\key{代码编辑缓冲区执行按键序列}{C-c C-v x}
+\key{执行当前缓冲区所有代码块}{C-c C-v b}
+\key{执行当前子树所有代码块}{C-c C-v s}
+\key{提取当前文件代码块}{C-c C-v t}
+\key{提取指定文件代码块}{C-c C-v f}
+\key{将指定文件代码块摄入代码库}{C-c C-v i}
+\key{切换到当前代码块的会话}{C-c C-v z}
+\key{加载当前代码块到会话}{C-c C-v l}
+\key{查看当前代码块的 sha1 哈希}{C-c C-v a}
+
+\section{补全和模板插入}
+
+缓冲区补全：标题 TODO、
+\tt\char`\\\rm 后 TeX 宏、
+\tt\#-\rm 后选项关键字、
+\tt\rm: 后的标签等。
+
+\key{补全光标处的词}{M-TAB}
+\key{结构模板 (插入或包裹区域)}{C-c C-,}
+
+
+%\newcolumn
+%\title{Org-Mode 参考卡片}
+
+%\centerline{(版本 \orgversionnumber)}
+
+\section{时间戳}
+
+\key{提示日期并插入时间戳}{C-c .}
+\key{插入日期和时间格式}{C-u C-c .}
+\key{类似 C-c . 但使时间戳非激活}{C-c !}
+\key{插入截止时间戳}{C-c C-d}
+\key{插入计划时间戳}{C-c C-s}
+\key{创建包含所有到期日的稀疏树}{C-c / d}
+\key{计算时间范围内的天数}{C-c C-y}
+\metax{改变光标处时间戳 ±1 天}{\quad\quad\quad\quad S-RIGHT/LEFT \notetwo}
+\key{改变光标处年/月/日 ±1}{S-UP/DOWN \notetwo}
+\key{访问当前日期的日历}{C-c >}
+\key{插入日历匹配的时间戳}{C-c <}
+\key{访问当前日期的议程}{C-c C-o}
+\key{选择提示的日期}{mouse-1/RET}
+\key{切换日期/时间自定义格式显示}{C-c C-x C-t}
+
+%\newcolumn
+
+{\bf 时间计时}
+
+\key{开始当前项计时}{C-c C-x C-i}
+\key{停止/取消当前项计时}{C-c C-x C-o/x}
+\key{显示子树总时间}{C-c C-x C-d}
+\key{移除显示的时间}{C-c C-c}
+\key{插入/更新计时报告表格}{C-c C-x C-x}
+
+\section{导出和发布}
+
+\key{导出/发布调度器}{C-c C-e}
+
+\key{切换异步导出}{C-c C-e C-a}
+\key{切换仅主体/仅可见导出}{C-c C-e C-b/v}
+\key{切换子树导出}{C-c C-e C-s}
+\key{插入导出选项模板}{C-c C-e \#}
+
+\key{切换条目或区域的固定宽度}{C-c :}
+\key{切换脚本、实体的精美显示}{C-c C-x \char`\\}
+
+以 \tt\#\rm 开头的行和以 COMMENT 开头的子树不会被导出。
+
+\key{切换条目的 COMMENT 关键字}{C-c ;}
+
+\section{动态块}
+
+\key{更新光标处的动态块}{C-c C-x C-u}
+\metax{更新所有动态块}{C-u C-c C-x C-u}
+
+\section{议程视图}
+
+\key{将当前文件添加到议程前面}{C-c [}
+\key{从议程中移除当前文件}{C-c ]}
+\key{循环议程文件列表}{C-'}
+\key{设置/移除限制锁}{C-c C-x </>}
+
+\key{编译本周议程}{C-c a a \noteone}
+\key{编译全局 TODO 列表}{C-c a t \noteone}
+\key{编译特定关键字的 TODO 列表}{C-c a T \noteone}
+\key{匹配标签、TODO 关键字、属性}{C-c a m \noteone}
+\key{仅在 TODO 条目中匹配}{C-c a M \noteone}
+\key{查找停滞项目}{C-c a \# \noteone}
+\key{配置自定义命令}{C-c a C \noteone}
+\key{光标日期的议程}{C-c C-o}
+
+{\bf 议程缓冲区可用命令}
+
+{\bf 查看 Org 文件}
+
+\key{显示条目原始位置}{SPC/mouse-3}
+\key{显示并重新调整窗口}{L}
+\key{在其他窗口转到原始位置}{TAB/mouse-2}
+\key{转到原始位置，删除其他窗口}{RET}
+\key{在间接缓冲区显示子树}{C-c C-x b}
+\key{切换跟随模式}{F}
+
+{\bf 改变显示}
+
+\key{删除其他窗口}{o}
+\key{视图模式调度器}{v}
+\key{切换日/周/月/年/默认视图}{d w vm vy vSP}
+\key{切换日记条目/时间网格/习惯}{D / G / K}
+\key{切换条目文本/计时报告}{E / R}
+\key{切换日志条目显示}{l / v l/L/c}
+\key{切换包含归档树/文件}{v a/A}
+\key{刷新议程缓冲区}{r / g}
+\key{按标签过滤}{/}
+\key{保存所有 org-mode 缓冲区}{s}
+\key{显示下一个/上一个日/周...}{f / b}
+\key{转到今天/某日期 (提示)}{. / j}
+
+{\bf 远程编辑}
+
+\key{数字参数}{0-9}
+\key{改变当前 TODO 项状态}{t}
+\key{删除条目和源}{C-k}
+\key{默认归档}{\$ / a}
+\key{整理子树}{C-c C-w}
+\key{设置/显示当前标题的标签}{: / T}
+\key{设置精力属性 (前缀=nth)}{e}
+\key{设置/计算当前项优先级}{, / P}
+\key{升高/降低当前项优先级}{S-UP/DOWN\notetwo}
+\key{运行附件命令}{C-c C-a}
+\key{为该项安排/设置截止日期}{C-c C-s/d}
+\metax{改变时间戳一天早/晚}{S-LEFT/RIGHT\notetwo}
+\key{改变时间戳到今天}{>}
+\key{插入新日记条目}{i}
+%\newcolumn
+\key{开始/停止/取消当前项计时}{I / O / X}
+\key{跳转到运行中的计时条目}{J}
+\key{标记/取消标记/执行批量操作}{m / u / B}
+
+{\bf 其他}
+
+\key{跟随当前条目中的所有链接}{C-c C-o}
+
+{\bf 日历命令}
+
+\key{在日历中查找议程光标日期}{c}
+\key{计算日历光标日期的议程}{c}
+\key{显示月相}{M}
+\key{显示日出/日落时间}{S}
+\key{显示假日}{H}
+\key{转换日期到其他日历}{C}
+
+{\bf 退出}
+
+\key{退出议程，移除议程缓冲区}{q}
+\key{退出议程，移除所有缓冲区}{x}
+
+\section{LaTeX 和 cdlatex-mode}
+
+\key{预览 LaTeX 片段}{C-c C-x C-l}
+\key{扩展缩写 (cdlatex-mode)}{TAB}
+\key{插入/修改数学符号}{` / '}
+\key{使用 RefTeX 插入引用}{C-c C-x [}
+
+\section{说明}
+[1] 命令绑定建议。
+选择自己的按键。
+
+[2] 受相关配置选项影响。
+
+%\copyrightnotice
+
+\bye
+
+% Local variables:
+% compile-command: "xetex orgcard-cn"
+% End:

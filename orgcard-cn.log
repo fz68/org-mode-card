@@ -1,0 +1,22 @@
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xetex 2026.3.27)  27 MAR 2026 17:49
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**orgcard-cn.tex
+(./orgcard-cn.tex (./org-version.tex)
+\columnsperpage=\count28
+\letterpaper=\count29
+ (./pdflayout.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifpdf.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)))
+\intercolumnskip=\dimen16
+\columna=\box16
+\columnb=\box17
+
+[2 columns per page]
+\keyindent=\dimen17
+\metaxbox=\box18
+\metaxwidth=\dimen18
+Missing character: There is no ↔ (U+2194) in font YaHei Consolas Hybrid!
+ [1] [2] )
+Output written on orgcard-cn.pdf (2 pages).
